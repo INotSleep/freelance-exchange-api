@@ -13,6 +13,9 @@ const PG_ERRORS: Record<string, [number, string]> = {
 };
 
 export const toCustomError = (err: any) => {
+  if (err instanceof CustomError) {
+    return err;
+  }
   if (err instanceof QueryFailedError) {
     const { code, detail } = err as any;
     const known = PG_ERRORS[code];
