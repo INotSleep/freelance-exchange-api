@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 
+import { ReviewResponseDTO } from 'dto/ReviewResponseDTO';
 import { ReviewService } from 'services/ReviewService';
 import { toCustomError } from 'utils/response/custom-error/toCustomError';
 
@@ -8,7 +9,7 @@ export const show = async (req: Request, res: Response, next: NextFunction) => {
 
   try {
     const review = await new ReviewService().findOne(id);
-    res.customSuccess(200, 'Review found.', review);
+    res.customSuccess(200, 'Review found.', new ReviewResponseDTO(review));
   } catch (err) {
     return next(toCustomError(err));
   }
