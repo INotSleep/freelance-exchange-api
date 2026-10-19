@@ -12,16 +12,18 @@ const PG_ERRORS: Record<string, [number, string]> = {
   '22008': [400, 'Date value is out of range.'],
 };
 
+// The raw database error (SQL text, parameters) stays in the server log and is not sent to the client.
 export const toCustomError = (err: any) => {
   if (err instanceof CustomError) {
     return err;
   }
+  console.error(err);
   if (err instanceof QueryFailedError) {
     const { code, detail } = err as any;
     const known = PG_ERRORS[code];
     if (known) {
-      return new CustomError(known[0], 'Raw', known[1], [detail || err.message], err);
+      return new CustomError(known[0], 'General', known[1], detail ? [detail] : null);
     }
   }
-  return new CustomError(400, 'Raw', 'Error', null, err);
+  return new CustomError(500, 'General', 'Internal server error.');
 };
