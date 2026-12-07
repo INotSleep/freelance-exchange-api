@@ -78,7 +78,12 @@
           ],
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/profiles"
           }
         },
@@ -95,7 +100,12 @@
           ],
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/profiles/anna_fullstack"
           }
         },
@@ -187,7 +197,12 @@
           ],
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/skills"
           }
         },
@@ -204,7 +219,12 @@
           ],
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/skills/API%20Design"
           }
         },
@@ -296,7 +316,12 @@
           ],
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/tasks"
           }
         },
@@ -313,7 +338,12 @@
           ],
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/tasks/70000000-0000-0000-0000-000000000001"
           }
         },
@@ -408,7 +438,12 @@
           ],
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/task-bids"
           }
         },
@@ -425,7 +460,12 @@
           ],
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/task-bids/70000000-0000-0000-0000-000000000001/alex_dev"
           }
         },
@@ -517,7 +557,12 @@
           ],
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/reviews"
           }
         },
@@ -534,7 +579,12 @@
           ],
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/reviews/a0000000-0000-0000-0000-000000000001"
           }
         },
@@ -629,7 +679,12 @@
           ],
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/tasks/{{taskId}}"
           }
         },
@@ -646,7 +701,12 @@
           ],
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/profiles/lab5_demo"
           }
         }
@@ -738,7 +798,12 @@
           ],
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/tasks/not-a-uuid"
           }
         },
@@ -755,7 +820,12 @@
           ],
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/profiles/ghost"
           }
         },
@@ -788,6 +858,23 @@
               }
             },
             "url": "{{baseUrl}}/skills"
+          }
+        },
+        {
+          "name": "List without token (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('status is 400', () => pm.response.to.have.status(400));"]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/tasks"
           }
         },
         {
