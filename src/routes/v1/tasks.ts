@@ -6,9 +6,9 @@ import { validatorCreateTask, validatorEditTask } from 'middleware/validation/ta
 
 const router = Router();
 
-router.get('/', list);
+router.get('/', [checkJwt], list);
 
-router.get('/:id', show);
+router.get('/:id', [checkJwt], show);
 
 router.post('/', [checkJwt, validatorCreateTask], create);
 

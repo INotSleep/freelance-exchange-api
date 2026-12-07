@@ -6,9 +6,9 @@ import { validatorCreateProfile, validatorEditProfile } from 'middleware/validat
 
 const router = Router();
 
-router.get('/', list);
+router.get('/', [checkJwt], list);
 
-router.get('/:login', show);
+router.get('/:login', [checkJwt], show);
 
 router.post('/', [checkJwt, validatorCreateProfile], create);
 

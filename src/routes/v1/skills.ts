@@ -6,9 +6,9 @@ import { validatorCreateSkill, validatorEditSkill } from 'middleware/validation/
 
 const router = Router();
 
-router.get('/', list);
+router.get('/', [checkJwt], list);
 
-router.get('/:name', show);
+router.get('/:name', [checkJwt], show);
 
 router.post('/', [checkJwt, validatorCreateSkill], create);
 

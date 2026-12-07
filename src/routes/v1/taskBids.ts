@@ -6,9 +6,9 @@ import { validatorCreateTaskBid, validatorEditTaskBid } from 'middleware/validat
 
 const router = Router();
 
-router.get('/', list);
+router.get('/', [checkJwt], list);
 
-router.get('/:taskId/:executorProfileLogin', show);
+router.get('/:taskId/:executorProfileLogin', [checkJwt], show);
 
 router.post('/', [checkJwt, validatorCreateTaskBid], create);
 
